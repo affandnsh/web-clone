@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #F7F3EF;
+  --bg-secondary: #E9DFD6;
+  --brand-mauve: #B9A5B5;
+  --deep-mauve: #382A32;
+  --text-primary: #29262B;
+  --text-secondary: #77717A;
+  --card-surface: #FCF9F6;
+  --hairline: #E8DED9;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(185, 165, 181, 0.35);
+    color: #29262B;
+  }
+}
+
+@layer components {
+  .liquid-glass {
+    background: linear-gradient(135deg, rgba(252, 249, 246, 0.72), rgba(185, 165, 181, 0.14));
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 12px 40px -12px rgba(56, 42, 50, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .liquid-glass-mauve {
+    background: linear-gradient(145deg, rgba(185, 165, 181, 0.24), rgba(252, 249, 246, 0.58));
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    box-shadow:
+      0 14px 44px -14px rgba(56, 42, 50, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  }
+
+  .liquid-glass-plum {
+    background: linear-gradient(145deg, rgba(56, 42, 50, 0.94), rgba(41, 38, 43, 0.92));
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    border: 1px solid rgba(185, 165, 181, 0.28);
+    box-shadow:
+      0 18px 48px -14px rgba(56, 42, 50, 0.3),
+      inset 0 1px 0 rgba(252, 249, 246, 0.16);
+  }
+
+  .btn-plum {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 text-sm font-medium text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+    box-shadow:
+      0 12px 28px -10px rgba(56, 42, 50, 0.34),
+      inset 0 1px 0 rgba(252, 249, 246, 0.24);
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-ink transition-all duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+    background: linear-gradient(135deg, rgba(252, 249, 246, 0.78), rgba(185, 165, 181, 0.18));
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      0 10px 28px -12px rgba(56, 42, 50, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted;
+  }
+
+  .editorial-h1 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    @apply text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl;
+  }
+
+  .editorial-h2 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    @apply text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem];
+  }
+}
+
+.ambient-orb-mauve {
+  background: radial-gradient(circle, rgba(185, 165, 181, 0.24) 0%, rgba(185, 165, 181, 0) 70%);
+}
+
+.ambient-orb-beige {
+  background: radial-gradient(circle, rgba(233, 223, 214, 0.75) 0%, rgba(233, 223, 214, 0) 70%);
+}
+
+/* Smooth single-open FAQ height animation */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel[data-open='true'] .faq-answer-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faq-answer-copy {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
