@@ -4,11 +4,13 @@ import './globals.css';
 import { SITE } from '@/data/site';
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from '@/lib/seo';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
-import { Header } from '@/components/navigation/Header';
-import { MobileBottomBar } from '@/components/navigation/MobileBottomBar';
-import { GooeyContactFab } from '@/components/navigation/GooeyContactFab';
+import { ConsultationProvider } from '@/components/ui/ConsultationModal';
+import { AmbientMeshBackground } from '@/components/ui/AmbientMeshBackground';
+import { DynamicIsland } from '@/components/navigation/DynamicIsland';
+import { SideNavigation } from '@/components/navigation/SideNavigation';
+import { BottomNavigation } from '@/components/navigation/BottomNavigation';
+import { GooeyActionButton } from '@/components/navigation/GooeyActionButton';
 import { Footer } from '@/components/navigation/Footer';
-import { CookieConsentBanner } from '@/components/ui/CookieConsentBanner';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -27,28 +29,31 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: 'AXS Labs — The Digital Infrastructure Partner for Restaurants',
+    default: 'AXS Labs — The Digital Infrastructure & Growth Partner for Restaurants',
     template: '%s | AXS Labs',
   },
-  description: SITE.supportingStatement,
+  description:
+    'AXS Labs partners with restaurants to architect, implement and manage websites, direct ordering, CRM, WhatsApp automation, integrations and digital growth.',
+  alternates: {
+    canonical: SITE.domain,
+  },
   keywords: [
-    'restaurant automation company',
-    'restaurant website development',
-    'restaurant digital ordering system',
-    'restaurant WhatsApp automation',
-    'restaurant CRM',
-    'restaurant customer retention',
-    'restaurant marketing services',
-    'restaurant SEO services',
+    'AXS Labs',
+    'restaurant digital infrastructure',
+    'restaurant growth partner',
+    'restaurant website architecture',
+    'direct ordering infrastructure',
+    'restaurant CRM and customer retention',
+    'WhatsApp automation for restaurants',
     'restaurant POS integration',
-    'restaurant website development in Kolkata',
-    'restaurant automation services in Kolkata',
-    'restaurant digital marketing in Kolkata',
-    'restaurant SEO services in Kolkata',
+    'AXS Lync',
+    'AXS Studio',
+    'AXSessories',
   ],
   openGraph: {
-    title: SITE.positioning,
-    description: SITE.supportingStatement,
+    title: 'AXS Labs — Beyond Digital. Built for Growth.',
+    description:
+      'The Digital Infrastructure & Growth Partner for Restaurants. We build, implement and manage the systems that help businesses operate smarter, connect better and grow.',
     url: SITE.domain,
     siteName: SITE.name,
     type: 'website',
@@ -58,9 +63,16 @@ export const metadata: Metadata = {
         url: '/og-banner.png',
         width: 1200,
         height: 630,
-        alt: 'AXS Labs — Restaurant Digital Infrastructure',
+        alt: 'AXS Labs — Digital Infrastructure & Growth Partner for Restaurants',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AXS Labs — Beyond Digital. Built for Growth.',
+    description:
+      'The Digital Infrastructure & Growth Partner for Restaurants.',
+    images: ['/og-banner.png'],
   },
 };
 
@@ -77,7 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-mauve/35 selection:text-ink">
+      <body className="min-h-screen bg-ivory text-charcoal antialiased selection:bg-mauve/35 selection:text-charcoal">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -90,13 +102,17 @@ export default function RootLayout({
             __html: JSON.stringify(buildWebsiteJsonLd()),
           }}
         />
+
         <SmoothScrollProvider>
-          <Header />
-          <main className="relative overflow-x-clip pt-20">{children}</main>
-          <Footer />
-          <MobileBottomBar />
-          <GooeyContactFab />
-          <CookieConsentBanner />
+          <ConsultationProvider>
+            <AmbientMeshBackground />
+            <SideNavigation />
+            <DynamicIsland />
+            <main className="relative overflow-x-clip">{children}</main>
+            <Footer />
+            <BottomNavigation />
+            <GooeyActionButton />
+          </ConsultationProvider>
         </SmoothScrollProvider>
       </body>
     </html>

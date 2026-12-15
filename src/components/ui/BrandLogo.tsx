@@ -1,56 +1,41 @@
 import React from 'react';
 import { cn } from '@/lib/cn';
 
-export function BrandLogo({
-  className,
-  showSubtitle = false,
-}: {
+interface BrandLogoProps {
+  variant?: 'light-on-dark' | 'dark-on-light';
   className?: string;
+  heightClass?: string;
   showSubtitle?: boolean;
-}) {
+}
+
+/**
+ * Renders the authentic AXS Labs logo asset from /public/axs-labs-logo.png.
+ * Adapts tone subtly when placed on light ivory/beige surfaces vs smoked mauve glass.
+ */
+export function BrandLogo({
+  variant = 'light-on-dark',
+  className,
+  heightClass = 'h-7 sm:h-8',
+  showSubtitle = false,
+}: BrandLogoProps) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-plum text-surface shadow-plum-glow">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-surface"
-        >
-          <path
-            d="M5 17.5L10.5 6.5L16 17.5"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7.5 13.5H13.5"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-          <circle cx="18.2" cy="7.2" r="2.1" fill="#B9A5B5" />
-          <path
-            d="M15.2 12.2L19 17.5"
-            stroke="#B9A5B5"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[15px] font-semibold tracking-[-0.02em] text-ink">
-          AXS <span className="font-normal text-muted">Labs</span>
-        </span>
-        {showSubtitle ? (
-          <span className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-muted">
-            Digital Infrastructure
-          </span>
-        ) : null}
-      </span>
+    <span
+      data-subtitle={showSubtitle ? 'true' : undefined}
+      className={cn('inline-flex items-center select-none', className)}
+    >
+      <img
+        src="/axs-labs-logo.png"
+        alt="AXS Labs — Digital Growth Partner"
+        width={802}
+        height={311}
+        className={cn(
+          'w-auto object-contain',
+          heightClass,
+          variant === 'dark-on-light'
+            ? 'brightness-[0.38] contrast-[1.25] saturate-[0.85]'
+            : 'brightness-[1.06] contrast-[1.04] drop-shadow-[0_1px_2px_rgba(41,38,43,0.35)]'
+        )}
+      />
     </span>
   );
 }
