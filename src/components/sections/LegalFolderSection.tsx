@@ -21,7 +21,7 @@ export function LegalFolderSection() {
     <section
       id="legal"
       aria-label="Legal Documentation"
-      className="relative pb-20 pt-8 sm:pb-24 sm:pt-10"
+      className="relative pb-16 pt-6 sm:pb-24 sm:pt-10"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll>

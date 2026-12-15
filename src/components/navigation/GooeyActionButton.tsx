@@ -2,19 +2,22 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Liquid } from 'liquid-gooey';
-import { Calendar, Mail, MessageCircle, Phone, Plus } from 'lucide-react';
+import { Headset, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import { SITE } from '@/data/site';
-import { useConsultation } from '@/components/ui/ConsultationModal';
 import { cn } from '@/lib/cn';
 
 /**
- * Bottom-right separate circular gooey-effect quick-contact control using `liquid-gooey`.
- * Styled exclusively in AXS Labs' mauve and warm ivory palette (no bright white).
+ * Bottom-right floating gooey contact button using `liquid-gooey`.
+ * Default state: Sales/Support Headset icon.
+ * Expanded state: Cross (X) icon with exactly 3 gooey pop-out buttons:
+ * 1. Call (+91 7003951988)
+ * 2. WhatsApp (pre-filled demo message)
+ * 3. Email (contact.axslabs@gmail.com)
+ * Styled strictly in AXS Labs Deep Mauve (#8E4A4D) with Warm Ivory (#FAF0E6) icons.
  */
 export function GooeyActionButton() {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const { openConsultation } = useConsultation();
 
   useEffect(() => {
     if (!open) return;
@@ -40,78 +43,23 @@ export function GooeyActionButton() {
   return (
     <div
       ref={containerRef}
-      className="pointer-events-none fixed bottom-4 right-3 z-40 sm:bottom-6 sm:right-6"
+      className="pointer-events-none fixed bottom-3.5 right-3 z-40 sm:bottom-5 sm:right-6"
     >
       <Liquid
         blur={6}
         contrast={18}
-        fill="#594958"
-        shadow="0 14px 34px rgba(41, 38, 43, 0.28), inset 0 1px 0 rgba(247, 243, 239, 0.28)"
-        filterPadding={32}
-        className="pointer-events-none relative h-[156px] w-[156px]"
+        fill="#8E4A4D"
+        shadow="0 14px 32px rgba(142, 74, 77, 0.36), inset 0 1px 0 rgba(250, 240, 230, 0.34)"
+        filterPadding={30}
+        className="pointer-events-none relative h-[236px] w-[108px]"
       >
-        {/* 1. Consultation CTA (Left arc) */}
+        {/* 1. Call */}
         <Liquid.Item
-          x={open ? -84 : -4}
-          y={open ? -8 : -4}
-          scale={open ? 1 : 0.72}
-          transition="bouncy"
-          delay={0}
-          className="absolute bottom-0 right-0"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              openConsultation();
-            }}
-            aria-label="Start a Consultation"
-            title="Start a Consultation"
-            tabIndex={open ? 0 : -1}
-            aria-hidden={!open}
-            className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve',
-              open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
-            )}
-          >
-            <Calendar className="h-[18px] w-[18px]" strokeWidth={1.75} />
-          </button>
-        </Liquid.Item>
-
-        {/* 2. WhatsApp (Diagonal arc) */}
-        <Liquid.Item
-          x={open ? -64 : -4}
+          x={open ? -4 : -4}
           y={open ? -64 : -4}
           scale={open ? 1 : 0.72}
           transition="bouncy"
-          delay={35}
-          className="absolute bottom-0 right-0"
-        >
-          <a
-            href={SITE.contact.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Message AXS Labs on WhatsApp"
-            title="WhatsApp AXS Labs"
-            tabIndex={open ? 0 : -1}
-            aria-hidden={!open}
-            onClick={() => setOpen(false)}
-            className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve',
-              open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
-            )}
-          >
-            <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.75} />
-          </a>
-        </Liquid.Item>
-
-        {/* 3. Call / Email (Top arc) */}
-        <Liquid.Item
-          x={open ? -8 : -4}
-          y={open ? -84 : -4}
-          scale={open ? 1 : 0.72}
-          transition="bouncy"
-          delay={70}
+          delay={0}
           className="absolute bottom-0 right-0"
         >
           <a
@@ -122,21 +70,48 @@ export function GooeyActionButton() {
             aria-hidden={!open}
             onClick={() => setOpen(false)}
             className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve',
+              'flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory',
               open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
             )}
           >
-            <Phone className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            <Phone className="h-[18px] w-[18px]" strokeWidth={1.85} />
           </a>
         </Liquid.Item>
 
-        {/* 4. Secondary Email pop (High diagonal) */}
+        {/* 2. WhatsApp */}
         <Liquid.Item
-          x={open ? -40 : -4}
-          y={open ? -116 : -4}
-          scale={open ? 0.92 : 0.65}
+          x={open ? -26 : -4}
+          y={open ? -120 : -4}
+          scale={open ? 1 : 0.72}
           transition="bouncy"
-          delay={95}
+          delay={35}
+          className="absolute bottom-0 right-0"
+        >
+          <a
+            href={SITE.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a demo on WhatsApp"
+            title="WhatsApp AXS Labs"
+            tabIndex={open ? 0 : -1}
+            aria-hidden={!open}
+            onClick={() => setOpen(false)}
+            className={cn(
+              'flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory',
+              open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+            )}
+          >
+            <MessageCircle className="h-[18px] w-[18px]" strokeWidth={1.85} />
+          </a>
+        </Liquid.Item>
+
+        {/* 3. Email */}
+        <Liquid.Item
+          x={open ? -4 : -4}
+          y={open ? -176 : -4}
+          scale={open ? 1 : 0.72}
+          transition="bouncy"
+          delay={70}
           className="absolute bottom-0 right-0"
         >
           <a
@@ -147,29 +122,36 @@ export function GooeyActionButton() {
             aria-hidden={!open}
             onClick={() => setOpen(false)}
             className={cn(
-              'flex h-10 w-10 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve',
+              'flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-ivory transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory',
               open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
             )}
           >
-            <Mail className="h-[16px] w-[16px]" strokeWidth={1.75} />
+            <Mail className="h-[18px] w-[18px]" strokeWidth={1.85} />
           </a>
         </Liquid.Item>
 
-        {/* Main Circular Gooey Orb Trigger */}
+        {/* Main Circular Trigger: Headset -> X */}
         <Liquid.Item className="absolute bottom-0 right-0 z-20">
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            aria-label={open ? 'Close quick contact' : 'Quick contact & consultation'}
+            aria-label={open ? 'Close quick contact' : 'Quick contact options'}
             aria-expanded={open}
-            className="pointer-events-auto flex h-[52px] w-[52px] items-center justify-center rounded-full bg-transparent text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-mauve focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+            className="pointer-events-auto relative flex h-[50px] w-[50px] items-center justify-center rounded-full bg-transparent text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-mauve focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
           >
-            <Plus
+            <Headset
               className={cn(
-                'h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                open && 'rotate-45'
+                'absolute h-5 w-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                open ? 'scale-50 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
               )}
               strokeWidth={1.85}
+            />
+            <X
+              className={cn(
+                'absolute h-5 w-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                open ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-90 opacity-0'
+              )}
+              strokeWidth={1.95}
             />
           </button>
         </Liquid.Item>

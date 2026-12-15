@@ -2,10 +2,10 @@ export const SITE = {
   name: 'AXS Labs',
   domain: 'https://axslabs.in',
   shortTagline:
-    'Restaurant digital infrastructure, intelligent automation and customer growth solutions.',
-  positioning: 'AXS Labs — The Digital Infrastructure Partner for Restaurants.',
+    'The Digital Infrastructure & Growth Partner for Restaurants.',
+  positioning: 'AXS Labs — The Digital Infrastructure & Growth Partner for Restaurants.',
   supportingStatement:
-    'Building smarter restaurant businesses through connected technology, intelligent automation and customer-centric growth.',
+    'We build, implement and manage the infrastructure that helps restaurants operate smarter, connect better and grow.',
   mission:
     'To empower restaurants with the technology, automation and digital infrastructure required to operate more efficiently, build stronger customer relationships and grow independently.',
   vision:
@@ -30,17 +30,18 @@ export const SITE = {
   ],
   contact: {
     founderName: 'Affan Danish',
-    founderPhoneDisplay: '+91 91230 04152',
+    founderPhoneDisplay: '+91 9123004152',
     founderPhoneRaw: '9123004152',
-    teamPhoneDisplay: '+91 70039 51988',
+    teamPhoneDisplay: '+91 7003951988',
     teamPhoneRaw: '7003951988',
-    whatsappUrl: 'https://wa.me/917003951988',
+    whatsappUrl: 'https://wa.me/917003951988?text=Hey%2C%20I%20want%20to%20book%20a%20demo',
+    whatsappPlainUrl: 'https://wa.me/917003951988',
     telTeamUrl: 'tel:+917003951988',
     telFounderUrl: 'tel:+919123004152',
     emailPrimary: 'contact.axslabs@gmail.com',
     emailSecondary: 'axs.labs28@gmail.com',
     mailtoUrl: 'mailto:contact.axslabs@gmail.com',
-    address: '14/1, Mofidul Islam Lane, Kolkata, West Bengal, India',
+    address: '14/1, Mofidul Islam Lane, Kolkata 700014, West Bengal, India',
     instagramHandle: '@axs_labs',
     instagramUrl: 'https://instagram.com/axs_labs',
     facebookHandle: '@axs_labs',
@@ -49,162 +50,147 @@ export const SITE = {
   legalEffectiveDate: '28.07.2026',
 } as const;
 
-export interface DirectoryAnchor {
+export type NavIconKey =
+  | 'logo'
+  | 'user'
+  | 'bot'
+  | 'sparkles'
+  | 'nfc'
+  | 'layers'
+  | 'file-text'
+  | 'compass'
+  | 'shield-check'
+  | 'headset';
+
+export interface NavRouteItem {
+  id: string;
   label: string;
   href: string;
-}
-
-export interface DirectoryRoute {
-  title: string;
-  href: string;
+  subtitle: string;
+  icon: NavIconKey;
   badge?: string;
-  description: string;
-  anchors?: DirectoryAnchor[];
 }
 
-export const DIRECTORY_ROUTES: DirectoryRoute[] = [
+export const ALL_NAV_ROUTES: NavRouteItem[] = [
   {
-    title: 'Home',
+    id: 'home',
+    label: 'Home',
     href: '/',
-    description: 'Connected restaurant digital infrastructure overview.',
-    anchors: [
-      { label: 'Overview', href: '/#hero' },
-      { label: 'Impact Index', href: '/#impact-index' },
-      { label: 'Four Pillars', href: '/#four-pillars' },
-      { label: 'Our Ecosystem', href: '/#ecosystem' },
-      { label: 'How We Work', href: '/#how-we-work' },
-      { label: 'Why AXS Labs', href: '/#why-axs-labs' },
-      { label: 'FAQ', href: '/#faq' },
-    ],
+    subtitle: 'Digital infrastructure & growth overview',
+    icon: 'logo',
   },
   {
-    title: 'AXS Lync',
-    href: '/lync',
-    badge: 'Technology & Automation',
-    description: 'Websites, direct ordering, WhatsApp AI, POS & integrations.',
-    anchors: [
-      { label: 'Overview', href: '/lync#overview' },
-      { label: 'Technology Services', href: '/lync#services' },
-      { label: 'Restaurant Websites', href: '/lync#restaurant-websites' },
-      { label: 'Direct Ordering', href: '/lync#direct-ordering' },
-      { label: 'WhatsApp AI Assistant', href: '/lync#whatsapp-automation' },
-      { label: 'Central Dashboard', href: '/lync#central-dashboard' },
-      { label: 'Integrations', href: '/lync#integrations' },
-      { label: 'FAQ', href: '/lync#faq' },
-    ],
-  },
-  {
-    title: 'AXS Studio',
-    href: '/studio',
-    badge: 'Marketing & Growth',
-    description: 'Branding, performance marketing, CRM & retention automation.',
-    anchors: [
-      { label: 'Overview', href: '/studio#overview' },
-      { label: 'Branding & Creative', href: '/studio#branding' },
-      { label: 'Performance Marketing', href: '/studio#performance-marketing' },
-      { label: 'CRM & Intelligence', href: '/studio#restaurant-crm' },
-      { label: 'Retention & Win-Back', href: '/studio#customer-retention' },
-      { label: 'Promotional Campaigns', href: '/studio#promotional-campaigns' },
-      { label: 'Marketing Analytics', href: '/studio#marketing-analytics' },
-      { label: 'FAQ', href: '/studio#faq' },
-    ],
-  },
-  {
-    title: 'AXSessories',
-    href: '/axsessories',
-    badge: 'QR / NFC Standees',
-    description: 'Physical Artisan, Xeno & Sculpt tabletop digital touchpoints.',
-    anchors: [
-      { label: 'Product Collection', href: '/axsessories#collection' },
-      { label: 'Customer Touchpoints', href: '/axsessories#destinations' },
-      { label: 'How It Works', href: '/axsessories#how-it-works' },
-      { label: 'Plans & Enquiry', href: '/axsessories#pricing' },
-      { label: 'FAQ', href: '/axsessories#faq' },
-    ],
-  },
-  {
-    title: 'About Us',
+    id: 'about',
+    label: 'About Us',
     href: '/about',
-    description: 'Our story, mission, vision, and engineering principles.',
-    anchors: [
-      { label: 'Our Story', href: '/about#story' },
-      { label: 'Mission & Vision', href: '/about#mission-vision' },
-      { label: 'Our Approach', href: '/about#approach' },
-      { label: 'Ecosystem Gallery', href: '/about#ecosystem-gallery' },
-    ],
+    subtitle: 'Founder story, mission & engineering principles',
+    icon: 'user',
   },
   {
-    title: 'Insights',
-    href: '/insights',
-    description: 'Practical perspectives on restaurant tech, CRM & direct growth.',
+    id: 'axs-lync',
+    label: 'AXS Lync',
+    href: '/axs-lync',
+    subtitle: 'Websites, direct ordering, WhatsApp AI & POS',
+    icon: 'bot',
+    badge: 'Tech & Ops',
   },
   {
-    title: 'Pricing',
+    id: 'axs-studio',
+    label: 'AXS Studio',
+    href: '/axs-studio',
+    subtitle: 'Creative, Reels, local SEO & guest CRM',
+    icon: 'sparkles',
+    badge: 'Brand & Growth',
+  },
+  {
+    id: 'axsessories',
+    label: 'AXSessories',
+    href: '/axsessories',
+    subtitle: 'Smart NFC & QR tabletop standees',
+    icon: 'nfc',
+    badge: 'Hardware',
+  },
+  {
+    id: 'services',
+    label: 'Services',
+    href: '/services',
+    subtitle: 'Integrated 10-pillar hospitality infrastructure stack',
+    icon: 'layers',
+  },
+  {
+    id: 'pricing',
+    label: 'Pricing',
     href: '/pricing',
-    description: 'Modular engagement plans across Lync, Studio & AXSessories.',
+    subtitle: 'Modular scope plans & 50/50 payment terms',
+    icon: 'file-text',
   },
   {
-    title: 'Contact',
+    id: 'insights',
+    label: 'Insights',
+    href: '/insights',
+    subtitle: 'Editorial guides on direct ordering & CRM',
+    icon: 'compass',
+  },
+  {
+    id: 'legal',
+    label: 'Legal & Policies',
+    href: '/legal',
+    subtitle: 'Compliance, refunds, terms & privacy governance',
+    icon: 'shield-check',
+  },
+  {
+    id: 'contact',
+    label: 'Contact',
     href: '/contact',
-    description: 'Discuss your restaurant goals with the Kolkata team.',
-  },
-  {
-    title: 'Terms & Conditions',
-    href: '/terms-and-conditions',
-    description: 'Commercial terms, refunds, acceptable use & legal policies.',
-  },
-  {
-    title: 'Privacy Policy',
-    href: '/privacy-policy',
-    description: 'Data protection, ownership, and enquiry data handling.',
-  },
-  {
-    title: 'Cookie Policy',
-    href: '/cookie-policy',
-    description: 'Cookie categories and interactive consent preferences.',
-  },
-  {
-    title: 'Disclaimer',
-    href: '/disclaimer',
-    description: 'Independent provider scope, liability, and IP notice.',
+    subtitle: 'Direct line, WhatsApp demo & consultation desk',
+    icon: 'headset',
   },
 ];
 
-export const BOTTOM_BAR_ITEMS = [
-  { label: 'AXSessories', href: '/axsessories', iconName: 'Nfc' as const },
-  { label: 'AXS Studio', href: '/studio', iconName: 'Sparkles' as const },
-  { label: 'Home', href: '/', iconName: 'Home' as const },
-  { label: 'AXS Lync', href: '/lync', iconName: 'Cpu' as const },
-  { label: 'About Us', href: '/about', iconName: 'Compass' as const },
-];
+export const BOTTOM_ECOSYSTEM_ITEMS = [
+  {
+    id: 'axs-lync',
+    label: 'AXS Lync',
+    href: '/axs-lync',
+    aliasHref: '/lync',
+    icon: 'bot' as const,
+  },
+  {
+    id: 'axs-studio',
+    label: 'AXS Studio',
+    href: '/axs-studio',
+    aliasHref: '/studio',
+    icon: 'sparkles' as const,
+  },
+  {
+    id: 'axsessories',
+    label: 'AXSessories',
+    href: '/axsessories',
+    aliasHref: '/axsessories',
+    icon: 'nfc' as const,
+  },
+] as const;
 
 export const FOOTER_COLUMNS = {
-  company: [
+  primary: [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
-    { label: 'Insights', href: '/insights' },
+    { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/pricing' },
+    { label: 'Insights', href: '/insights' },
+  ],
+  ecosystem: [
+    { label: 'AXS Lync', href: '/axs-lync' },
+    { label: 'AXS Studio', href: '/axs-studio' },
+    { label: 'AXSessories', href: '/axsessories' },
+    { label: 'Legal & Policies', href: '/legal' },
     { label: 'Contact', href: '/contact' },
   ],
-  solutions: [
-    { label: 'AXS Lync', href: '/lync' },
-    { label: 'AXS Studio', href: '/studio' },
-    { label: 'AXSessories', href: '/axsessories' },
-  ],
-  lync: [
-    { label: 'Restaurant Websites', href: '/lync#restaurant-websites' },
-    { label: 'Direct Ordering', href: '/lync#direct-ordering' },
-    { label: 'WhatsApp Automation', href: '/lync#whatsapp-automation' },
-    { label: 'Digital Menus', href: '/lync#digital-menu' },
-    { label: 'POS & Operations', href: '/lync#restaurant-pos' },
-    { label: 'SEO & Google Business', href: '/lync#restaurant-seo' },
-  ],
-  studio: [
-    { label: 'Branding & Creative', href: '/studio#branding' },
-    { label: 'Digital Marketing', href: '/studio#performance-marketing' },
-    { label: 'Restaurant CRM', href: '/studio#restaurant-crm' },
-    { label: 'Customer Retention', href: '/studio#customer-retention' },
-    { label: 'Campaign Management', href: '/studio#promotional-campaigns' },
-    { label: 'Performance Marketing', href: '/studio#performance-marketing' },
+  legal: [
+    { label: 'Legal Hub', href: '/legal' },
+    { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Cookie Policy', href: '/cookie-policy' },
+    { label: 'Disclaimer', href: '/disclaimer' },
   ],
 };

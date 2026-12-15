@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, Nfc, QrCode, Smartphone, Sparkles } from 'lucide-react';
 import { AXSESSORIES_DATA } from '@/data/pages';
 import { AXSESSORIES_FAQS } from '@/data/faqs';
+import { SITE } from '@/data/site';
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildPageMetadata } from '@/lib/seo';
 import { CurvedGallery3D } from '@/components/ui/CurvedGallery3D';
 import { StandeePlaceholderFrame } from '@/components/visuals/StandeePlaceholderFrame';
@@ -11,9 +12,9 @@ import { FAQAccordion } from '@/components/ui/FAQAccordion';
 import { FinalCtaBand } from '@/components/sections/FinalCtaBand';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'AXSessories — QR & NFC Tabletop Standees (Artisan, Xeno, Sculpt)',
+  title: 'AXSessories — Smart Matte/Wooden NFC & Dynamic QR Standees',
   description:
-    'Physical QR and NFC-enabled tabletop standees connecting physical spaces like salons, gyms, boutiques, retail stores, and restaurants to digital destinations.',
+    'Smart matte and wooden NFC + dynamic QR tabletop standees (Artisan, Xeno, Sculpt) for tap-to-menu, Google review funnels, and WhatsApp loyalty onboarding.',
   path: '/axsessories',
 });
 
@@ -53,25 +54,35 @@ export default function AxsessoriesPage() {
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-8 h-80 w-80 rounded-full ambient-orb-mauve"
         />
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="eyebrow">SMALL INTERACTIONS. STRONGER DIGITAL CONNECTIONS.</p>
-            <h1 className="editorial-h1 mt-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-surface/75 px-3.5 py-1.5 backdrop-blur-md">
+              <Nfc className="h-3.5 w-3.5 text-deep-mauve" strokeWidth={1.85} />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-deep-mauve">
+                AXSESSORIES · NFC &amp; QR HARDWARE
+              </span>
+            </div>
+            <h1 className="editorial-h1 mt-5">
               Connect Your Physical Space to the Digital World.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              AXSessories is our dedicated physical product line of QR and NFC-enabled tabletop
-              standees—Artisan, Xeno, and Sculpt—built to bridge real-world counters directly to
-              reviews, catalogues, WhatsApp, and social channels.
+              Smart matte and wooden NFC + dynamic QR table and reception standees—Artisan, Xeno,
+              and Sculpt—built for instant tap-to-menu, Google review funnels, and WhatsApp loyalty
+              onboarding.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="#collection" className="btn-plum">
-                <span>Explore Products</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link href="#collection" className="btn-primary w-full sm:w-auto">
+                <span>Explore Standees</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
               </Link>
-              <Link href="/contact" className="btn-glass">
-                Enquire Now
-              </Link>
+              <a
+                href={SITE.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary w-full sm:w-auto"
+              >
+                Order / Enquire on WhatsApp
+              </a>
             </div>
           </div>
 
@@ -81,15 +92,15 @@ export default function AxsessoriesPage() {
         </div>
       </section>
 
-      {/* 2. PRODUCT COLLECTION (3D CURVED CAROUSEL + TONAL CARDS) */}
-      <section id="collection" className="relative scroll-mt-24 bg-recessed/50 py-16 sm:py-24">
+      {/* 2. PRODUCT COLLECTION */}
+      <section id="collection" className="relative scroll-mt-24 bg-beige/40 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow justify-center">THE COLLECTION</p>
             <h2 className="editorial-h2 mt-3">Artisan, Xeno &amp; Sculpt.</h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
-              Three distinct tabletop forms combining crisp QR scanning and effortless NFC tap
-              access with brand customisation.
+              Three distinct tabletop forms combining dynamic QR scanning and embedded NFC tap
+              access with bespoke brand customisation.
             </p>
           </div>
 
@@ -102,10 +113,10 @@ export default function AxsessoriesPage() {
               <article key={product.id} className="liquid-glass rounded-glass-lg p-6">
                 <StandeePlaceholderFrame modelName={product.name} />
                 <div className="mt-5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-plum">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-deep-mauve">
                     {product.tagline}
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-semibold text-ink">
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-charcoal">
                     {product.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{product.description}</p>
@@ -121,22 +132,25 @@ export default function AxsessoriesPage() {
         </div>
       </section>
 
-      {/* 3. WHAT CAN CUSTOMERS ACCESS? */}
+      {/* 3. DESTINATIONS */}
       <section id="destinations" className="relative scroll-mt-24 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="eyebrow">DIGITAL DESTINATIONS</p>
-            <h2 className="editorial-h2 mt-3">What Can Customers Access?</h2>
+            <h2 className="editorial-h2 mt-3">What Can Guests &amp; Customers Access?</h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
-              Route every tap or scan to the exact action that helps your physical space grow.
+              Route every tap or scan to tap-to-menu ordering, Google Review funnels, or WhatsApp
+              loyalty onboarding.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {AXSESSORIES_DATA.destinations.map((dest) => (
               <div key={dest.label} className="liquid-glass-mauve rounded-glass p-6">
-                <Sparkles className="h-4 w-4 text-plum" strokeWidth={1.75} />
-                <h3 className="mt-3 font-display text-lg font-semibold text-ink">{dest.label}</h3>
+                <Sparkles className="h-4 w-4 text-deep-mauve" strokeWidth={1.8} />
+                <h3 className="mt-3 font-display text-lg font-semibold text-charcoal">
+                  {dest.label}
+                </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{dest.detail}</p>
               </div>
             ))}
@@ -145,7 +159,7 @@ export default function AxsessoriesPage() {
       </section>
 
       {/* 4. HOW IT WORKS */}
-      <section id="how-it-works" className="relative scroll-mt-24 bg-recessed/50 py-16 sm:py-24">
+      <section id="how-it-works" className="relative scroll-mt-24 bg-beige/40 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="eyebrow">SIMPLE INTERACTION</p>
@@ -158,12 +172,14 @@ export default function AxsessoriesPage() {
               return (
                 <div key={step.step} className="liquid-glass rounded-glass p-6">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-plum text-xs font-semibold text-surface">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-deep-mauve text-xs font-semibold text-ivory">
                       {step.step}
                     </span>
-                    <Icon className="h-4 w-4 text-plum/70" strokeWidth={1.75} />
+                    <Icon className="h-4 w-4 text-deep-mauve/80" strokeWidth={1.8} />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-ink">{step.title}</h3>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
+                    {step.title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{step.detail}</p>
                 </div>
               );
@@ -172,14 +188,14 @@ export default function AxsessoriesPage() {
         </div>
       </section>
 
-      {/* 5. WHO IS IT FOR? */}
+      {/* 5. VERSATILE ENVIRONMENTS */}
       <section className="relative py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <p className="eyebrow">VERSATILE ENVIRONMENTS</p>
           <h2 className="editorial-h2 mt-3">Who Is AXSessories For?</h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-            Built as a standalone physical touchpoint product line for customer-facing counters,
-            receptions, and tables across industries.
+            Designed for restaurants, cafés, reception counters, salons, boutiques, and studios
+            where quick tabletop interactions turn walk-ins into retained digital connections.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -188,23 +204,22 @@ export default function AxsessoriesPage() {
                 key={aud}
                 className="liquid-glass flex items-center gap-3 rounded-2xl px-5 py-4"
               >
-                <span className="h-2 w-2 shrink-0 rounded-full bg-plum" />
-                <span className="font-display text-sm font-semibold text-ink">{aud}</span>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-deep-mauve" />
+                <span className="font-display text-sm font-semibold text-charcoal">{aud}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. PRICING & PLANS SECTION (BLANK PLACEHOLDERS FOR PHASE 2) */}
-      <section id="pricing" className="relative scroll-mt-24 bg-recessed/50 py-16 sm:py-24">
+      {/* 6. PACKAGES */}
+      <section id="pricing" className="relative scroll-mt-24 bg-beige/40 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow justify-center">PLANS &amp; ENQUIRY</p>
-            <h2 className="editorial-h2 mt-3">Pricing &amp; Packages.</h2>
+            <p className="eyebrow justify-center">BUNDLES &amp; ENQUIRY</p>
+            <h2 className="editorial-h2 mt-3">Custom Tabletop &amp; Counter Packs.</h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
-              Final package tiers and unit rates are being finalised for Phase 2. Enquire directly
-              with our team for current standee pricing and customisation timelines.
+              Every pack is tailored to your standee model, finish, branding, and table count.
             </p>
           </div>
 
@@ -215,25 +230,30 @@ export default function AxsessoriesPage() {
                 className="liquid-glass flex flex-col justify-between rounded-glass-lg p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-glass-hover"
               >
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-plum">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-deep-mauve">
                     {plan.subtitle}
                   </span>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-ink">{plan.name}</h3>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal">
+                    {plan.name}
+                  </h3>
                   <div className="mt-5 border-y border-hairline py-4">
-                    <p className="font-display text-3xl font-semibold text-ink">{plan.price}</p>
+                    <p className="font-display text-2xl font-semibold text-charcoal">{plan.price}</p>
                     <p className="mt-1 text-xs text-muted">{plan.note}</p>
                   </div>
                   <ul className="mt-5 space-y-2.5 text-xs text-muted">
                     {plan.slots.map((slot) => (
-                      <li key={slot} className="rounded-xl border border-hairline/70 bg-surface/65 px-3 py-2">
+                      <li
+                        key={slot}
+                        className="rounded-xl border border-hairline/70 bg-surface/75 px-3 py-2 text-charcoal/85"
+                      >
                         {slot}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <Link href="/contact" className="btn-plum mt-7 w-full">
-                  Enquire for Pricing
+                <Link href="/contact" className="btn-primary mt-7 w-full">
+                  Request Standee Quote
                 </Link>
               </div>
             ))}
@@ -241,7 +261,7 @@ export default function AxsessoriesPage() {
         </div>
       </section>
 
-      {/* 7. AXSESSORIES FAQ */}
+      {/* 7. FAQ */}
       <FAQAccordion
         id="faq"
         items={AXSESSORIES_FAQS}

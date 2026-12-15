@@ -36,7 +36,7 @@ export function ProcessSection() {
                   className="relative flex items-start gap-5 pl-0 lg:flex-col lg:gap-5"
                 >
                   {/* Step Node */}
-                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-plum font-display text-xs font-semibold tracking-wider text-ivory shadow-mauve-glow">
+                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-deep-mauve font-display text-xs font-semibold tracking-wider text-ivory shadow-mauve-glow">
                     {stage.step}
                   </div>
 

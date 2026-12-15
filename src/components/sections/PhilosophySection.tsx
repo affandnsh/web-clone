@@ -4,14 +4,14 @@ import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
 
 /**
  * SECTION 05 — OUR PHILOSOPHY
- * Deliberately spacious, open-typography editorial section without glass boxes
- * to maintain visual rhythm across the homepage.
+ * Open, breathable editorial section with generous whitespace
+ * and a subtle glass pull-quote emphasis to break up card density.
  */
 export function PhilosophySection() {
   return (
     <section
       id="philosophy"
-      className="relative border-y border-hairline/75 bg-ivory/60 py-24 sm:py-32"
+      className="relative border-y border-hairline/75 bg-ivory/55 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll>
@@ -33,6 +33,16 @@ export function PhilosophySection() {
                 {paragraph}
               </p>
             ))}
+          </div>
+
+          {/* Subtle Glass Pull-Quote Emphasis */}
+          <div className="liquid-glass mt-10 rounded-glass-lg px-6 py-5 sm:px-8 sm:py-6">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-deep-mauve">
+              Architectural Principle
+            </p>
+            <p className="mt-2 font-display text-base font-medium leading-relaxed text-charcoal sm:text-lg">
+              &ldquo;Build what the restaurant actually needs, implement it with care around existing workflows, and stay accountable as it evolves.&rdquo;
+            </p>
           </div>
         </RevealOnScroll>
       </div>

@@ -6,8 +6,7 @@ import { buildOrganizationJsonLd, buildWebsiteJsonLd } from '@/lib/seo';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
 import { ConsultationProvider } from '@/components/ui/ConsultationModal';
 import { AmbientMeshBackground } from '@/components/ui/AmbientMeshBackground';
-import { DynamicIsland } from '@/components/navigation/DynamicIsland';
-import { SideNavigation } from '@/components/navigation/SideNavigation';
+import { TopNavigation } from '@/components/navigation/TopNavigation';
 import { BottomNavigation } from '@/components/navigation/BottomNavigation';
 import { GooeyActionButton } from '@/components/navigation/GooeyActionButton';
 import { Footer } from '@/components/navigation/Footer';
@@ -70,14 +69,13 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'AXS Labs — Beyond Digital. Built for Growth.',
-    description:
-      'The Digital Infrastructure & Growth Partner for Restaurants.',
+    description: 'The Digital Infrastructure & Growth Partner for Restaurants.',
     images: ['/og-banner.png'],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F7F3EF',
+  themeColor: '#FAF0E6',
   width: 'device-width',
   initialScale: 1,
 };
@@ -89,7 +87,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-ivory text-charcoal antialiased selection:bg-mauve/35 selection:text-charcoal">
+      <body className="min-h-screen bg-ivory text-charcoal antialiased selection:bg-soft-mauve/25 selection:text-charcoal">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -105,11 +103,14 @@ export default function RootLayout({
 
         <SmoothScrollProvider>
           <ConsultationProvider>
-            <AmbientMeshBackground />
-            <SideNavigation />
-            <DynamicIsland />
-            <main className="relative overflow-x-clip">{children}</main>
-            <Footer />
+            <TopNavigation />
+            <div className="relative flex min-h-screen flex-col">
+              <main className="relative z-10 flex-1 overflow-x-clip rounded-b-[28px] bg-ivory pt-14 shadow-[0_24px_64px_-16px_rgba(46,46,46,0.14)] sm:rounded-b-[40px] sm:pt-16">
+                <AmbientMeshBackground />
+                {children}
+              </main>
+              <Footer />
+            </div>
             <BottomNavigation />
             <GooeyActionButton />
           </ConsultationProvider>

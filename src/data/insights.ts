@@ -94,7 +94,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore AXS Lync Direct Ordering',
-      href: '/lync#direct-ordering',
+      href: '/axs-lync#direct-ordering',
       description: 'See how AXS Lync builds direct ordering infrastructure around your menu and payment gateway.',
     },
   },
@@ -137,7 +137,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore AXS Studio CRM',
-      href: '/studio#restaurant-crm',
+      href: '/axs-studio#restaurant-crm',
       description: 'Discover how AXS Studio structures customer intelligence and segmentation for restaurants.',
     },
   },
@@ -179,7 +179,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore Retention & Analytics',
-      href: '/studio#customer-retention',
+      href: '/axs-studio#customer-retention',
       description: 'Learn how AXS Studio connects repeat patterns with automated retention journeys.',
     },
   },
@@ -221,7 +221,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore WhatsApp AI Assistant',
-      href: '/lync#whatsapp-automation',
+      href: '/axs-lync#whatsapp-automation',
       description: 'See how AXS Lync automates everyday guest enquiries on WhatsApp.',
     },
   },
@@ -263,7 +263,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore Restaurant SEO Services',
-      href: '/lync#restaurant-seo',
+      href: '/axs-lync#restaurant-seo',
       description: 'Review how AXS Lync improves local search and Google Business visibility.',
     },
   },
@@ -300,7 +300,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore AXS Studio Growth Engine',
-      href: '/studio#overview',
+      href: '/axs-studio#overview',
       description: 'See how AXS Studio unites branding, CRM, and retention workflows.',
     },
   },
@@ -380,7 +380,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore CRM Segmentation',
-      href: '/studio#restaurant-crm',
+      href: '/axs-studio#restaurant-crm',
       description: 'See how AXS Studio segments customers cleanly inside your CRM.',
     },
   },
@@ -424,7 +424,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     ],
     relatedSolution: {
       label: 'Explore AXS Lync Capabilities',
-      href: '/lync',
+      href: '/axs-lync',
       description: 'See the full technology stack supporting direct restaurant revenue.',
     },
   },

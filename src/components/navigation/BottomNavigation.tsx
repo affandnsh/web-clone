@@ -1,59 +1,56 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { BOTTOM_CAPSULE_ITEMS } from '@/data/homepage';
-import { useSmoothScroll } from '@/components/motion/SmoothScrollProvider';
+import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Bot, Nfc, Sparkles } from 'lucide-react';
+import { BOTTOM_ECOSYSTEM_ITEMS } from '@/data/site';
 import { cn } from '@/lib/cn';
+
+const ICONS = {
+  bot: Bot,
+  sparkles: Sparkles,
+  nfc: Nfc,
+} as const;
 
 /**
  * Fixed bottom-left unified liquid-glass capsule containing:
- * 1. AXS Lync
- * 2. AXS Studio
- * 3. AXSessories
+ * 1. AXS Lync (/axs-lync)
+ * 2. AXS Studio (/axs-studio)
+ * 3. AXSessories (/axsessories)
  * All three buttons live inside ONE shared translucent glass capsule.
  */
 export function BottomNavigation() {
-  const [activeId, setActiveId] = useState<string>('lync');
-  const { scrollToHash } = useSmoothScroll();
-
-  useEffect(() => {
-    const onSync = (e: Event) => {
-      const detail = (e as CustomEvent<string>).detail;
-      if (detail) setActiveId(detail);
-    };
-    window.addEventListener('axs:select-ecosystem', onSync);
-    return () => window.removeEventListener('axs:select-ecosystem', onSync);
-  }, []);
-
-  const handleClick = (id: string, target: string) => {
-    setActiveId(id);
-    window.dispatchEvent(new CustomEvent('axs:select-ecosystem', { detail: id }));
-    scrollToHash(target);
-  };
+  const pathname = usePathname();
 
   return (
     <nav
-      aria-label="AXS Ecosystem Quick Switcher"
-      className="pointer-events-none fixed bottom-4 left-3 z-40 max-w-[calc(100vw-84px)] sm:bottom-6 sm:left-6 sm:max-w-none"
+      aria-label="AXS Ecosystem Navigation"
+      className="pointer-events-none fixed bottom-3.5 left-3 z-40 max-w-[calc(100vw-80px)] sm:bottom-5 sm:left-6 sm:max-w-none"
     >
-      <div className="pointer-events-auto liquid-glass inline-flex items-center gap-0.5 rounded-full p-1 shadow-[0_18px_46px_-12px_rgba(41,38,43,0.18),inset_0_1px_0_rgba(255,255,255,0.88)] sm:gap-1 sm:p-1.5">
-        {BOTTOM_CAPSULE_ITEMS.map((item) => {
-          const isActive = activeId === item.id;
+      <div className="pointer-events-auto liquid-glass-island inline-flex items-center gap-0.5 rounded-full p-1 sm:gap-1 sm:p-1.5">
+        {BOTTOM_ECOSYSTEM_ITEMS.map((item) => {
+          const Icon = ICONS[item.icon];
+          const isActive =
+            pathname === item.href ||
+            pathname === item.aliasHref ||
+            pathname.startsWith(`${item.href}/`);
+
           return (
-            <button
+            <Link
               key={item.id}
-              type="button"
-              onClick={() => handleClick(item.id, item.target)}
-              aria-pressed={isActive}
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'relative flex min-h-[42px] items-center justify-center rounded-full px-3 py-2 text-[11px] font-medium tracking-tight whitespace-nowrap transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-mauve sm:min-h-[44px] sm:px-4 sm:text-xs',
+                'relative flex min-h-[42px] items-center justify-center gap-1 rounded-full px-2.5 py-2 text-[10.5px] font-medium tracking-tight whitespace-nowrap transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-mauve sm:min-h-[44px] sm:gap-1.5 sm:px-4 sm:text-xs',
                 isActive
-                  ? 'liquid-glass-island text-ivory shadow-sm'
-                  : 'text-charcoal/85 hover:bg-surface/70 hover:text-charcoal'
+                  ? 'liquid-glass-pill-active shadow-sm'
+                  : 'text-charcoal/90 hover:bg-surface/75 hover:text-deep-mauve'
               )}
             >
+              <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} />
               <span>{item.label}</span>
-            </button>
+            </Link>
           );
         })}
       </div>

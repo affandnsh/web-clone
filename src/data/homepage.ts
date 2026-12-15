@@ -91,7 +91,7 @@ export const HOMEPAGE_COPY = {
     "We don't just build digital solutions. We build, implement and manage the infrastructure that helps businesses operate smarter, connect better and grow.",
 
   hero: {
-    brandIdentifier: 'AXS LABS',
+    brandIdentifier: 'AXS LABS • KOLKATA',
     headline: 'Beyond Digital. Built for Growth.',
     supportingText:
       'We partner with restaurants to architect, implement and manage the digital infrastructure behind smarter operations, stronger customer relationships and sustainable growth.',
@@ -102,6 +102,12 @@ export const HOMEPAGE_COPY = {
 
   whoWeAre: {
     eyebrow: 'WHO WE ARE',
+    trustStrip: [
+      'Zero Aggregator Dependency',
+      'Managed Implementation',
+      'WhatsApp & AI Automation',
+      'First-Party Guest Ownership',
+    ],
     headline: 'We Build More Than Digital Products. We Build Partnerships.',
     paragraphs: [
       'AXS Labs was built around a simple belief: technology should do more than exist in a business. It should actively make the business better.',
@@ -214,7 +220,8 @@ export const HOMEPAGE_COPY = {
       {
         id: 'lync',
         name: 'AXS Lync',
-        badge: 'Core Infrastructure',
+        href: '/axs-lync',
+        badge: 'Technology & Automation',
         positioning: 'Technology, Automation & Digital Infrastructure.',
         description:
           'Building and managing the digital systems that power modern restaurant operations — from websites and direct ordering to CRM, integrations, automation and business technology.',
@@ -227,7 +234,8 @@ export const HOMEPAGE_COPY = {
       {
         id: 'studio',
         name: 'AXS Studio',
-        badge: 'Brand & Growth',
+        href: '/axs-studio',
+        badge: 'Creative & Presence',
         positioning: 'Creative, Content & Digital Presence.',
         description:
           'Supporting brand communication, creative execution and digital presence through strategic content, social media, SEO and digital campaigns.',
@@ -240,6 +248,7 @@ export const HOMEPAGE_COPY = {
       {
         id: 'axsessories',
         name: 'AXSessories',
+        href: '/axsessories',
         badge: 'Physical Touchpoints',
         positioning: 'Physical Touchpoints. Digital Connections.',
         description:
@@ -375,6 +384,13 @@ export const HOMEPAGE_COPY = {
         description:
           'We become an extension of your business for the digital responsibilities entrusted to us.',
       },
+    ],
+    segments: [
+      'Cafés & Bakeries',
+      'Fine Dining',
+      'QSRs & Fast Casual',
+      'Cloud Kitchens',
+      'Multi-Outlet Hospitality Groups',
     ],
   },
 

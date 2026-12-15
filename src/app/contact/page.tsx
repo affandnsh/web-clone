@@ -51,20 +51,20 @@ export default function ContactPage() {
 
             {/* Verified Direct Contact Cards */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="liquid-glass-plum rounded-glass p-6 text-surface">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mauve">
+              <div className="liquid-glass-dark rounded-glass p-6 text-ivory">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blush">
                   Enterprise &amp; Team Desk
                 </span>
                 <h2 className="mt-2 font-display text-xl font-semibold">
                   {SITE.contact.teamPhoneDisplay}
                 </h2>
-                <p className="mt-1 text-xs text-surface/75">
+                <p className="mt-1 text-xs text-ivory/80">
                   Direct phone &amp; WhatsApp support for new consultations and enterprise scopes.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a
                     href={SITE.contact.telTeamUrl}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-surface px-4 py-2 text-xs font-semibold text-plum transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ivory px-4 py-2 text-xs font-semibold text-deep-mauve transition-opacity hover:opacity-90"
                   >
                     <Phone className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span>Call Team</span>
@@ -73,7 +73,7 @@ export default function ContactPage() {
                     href={SITE.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-mauve/40 bg-surface/10 px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-surface/20"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-ivory/15 px-4 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-ivory/25"
                   >
                     <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span>WhatsApp</span>

@@ -20,7 +20,7 @@ export function FAQAccordion({
   description,
   id = 'faq',
 }: FAQAccordionProps) {
-  // First FAQ item is expanded by default on page load
+  // First FAQ item is expanded by default on page load; strictly single-open
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleItem = (index: number) => {
@@ -49,7 +49,7 @@ export function FAQAccordion({
                 key={item.id}
                 className={cn(
                   'transition-colors duration-200',
-                  isOpen ? 'bg-surface/65' : 'hover:bg-mauve/10'
+                  isOpen ? 'bg-surface/75' : 'hover:bg-blush/15'
                 )}
               >
                 <h3 className="m-0">
@@ -59,16 +59,16 @@ export function FAQAccordion({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-plum sm:px-7 sm:py-6"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-deep-mauve sm:px-7 sm:py-6"
                   >
-                    <span className="font-display text-base font-medium leading-snug text-ink sm:text-[17px]">
+                    <span className="font-display text-base font-medium leading-snug text-charcoal sm:text-[17px]">
                       {item.question}
                     </span>
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface/80 text-plum transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                        isOpen && 'rotate-45 border-plum/30 bg-plum text-surface'
+                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface/85 text-deep-mauve transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                        isOpen && 'rotate-45 border-deep-mauve/30 bg-deep-mauve text-ivory'
                       )}
                     >
                       <Plus className="h-4 w-4" strokeWidth={1.75} />

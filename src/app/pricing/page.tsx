@@ -5,9 +5,9 @@ import { PricingTabsSection } from '@/components/sections/PricingTabsSection';
 import { FinalCtaBand } from '@/components/sections/FinalCtaBand';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Pricing — Modular Plans for AXS Lync, AXS Studio & AXSessories',
+  title: 'Pricing — Modular Scopes for AXS Lync, AXS Studio & AXSessories',
   description:
-    'Explore modular pricing architecture across AXS Lync, AXS Studio, Full Ecosystem implementations, and AXSessories QR/NFC standees.',
+    'Explore consultation-driven engagement scopes across AXS Lync, AXS Studio, Full Ecosystem, and AXSessories—with 50% advance, remaining setup before go-live, and monthly maintenance terms.',
   path: '/pricing',
 });
 
@@ -36,8 +36,10 @@ export default function PricingPage() {
             <p className="eyebrow justify-center">MODULAR COMMERCIAL ARCHITECTURE</p>
             <h1 className="editorial-h1 mt-4">Structured Around Your Scope.</h1>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-              Standard tier figures and feature checklists are intentionally left blank for Phase 2
-              publication. Request a tailored proposal scoped around your outlets and goals.
+              Every hospitality operation has distinct outlets, POS setups, and growth priorities.
+              Commercial proposals follow our transparent 50% advance upon agreement, remaining
+              setup balance prior to go-live, and monthly maintenance due within the first 10 days
+              of each billing cycle.
             </p>
           </div>
 
@@ -49,11 +51,11 @@ export default function PricingPage() {
 
       <FinalCtaBand
         headline="Need a Custom Scope for Single or Multi-Outlet Rollouts?"
-        body="Implementations follow our transparent 50% advance and 50% upon delivery structure, with optional ongoing retainers."
+        body="Tell us what you are building and our team will prepare an exact scope, timeline, and commercial proposal."
         primaryLabel="Request a Custom Proposal"
         primaryHref="/contact"
-        secondaryLabel="Review Commercial Terms"
-        secondaryHref="/terms-and-conditions"
+        secondaryLabel="Review Legal & Payment Terms"
+        secondaryHref="/legal"
       />
     </>
   );

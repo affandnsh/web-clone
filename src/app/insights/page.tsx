@@ -55,7 +55,7 @@ export default function InsightsPage() {
         primaryLabel="Book a Consultation"
         primaryHref="/contact"
         secondaryLabel="Explore AXS Lync"
-        secondaryHref="/lync"
+        secondaryHref="/axs-lync"
       />
     </>
   );

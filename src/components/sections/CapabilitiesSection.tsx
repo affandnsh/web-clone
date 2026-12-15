@@ -1,68 +1,93 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { HOMEPAGE_COPY } from '@/data/homepage';
 import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
+import { cn } from '@/lib/cn';
 
 /**
  * SECTION 07 — WHAT WE BUILD
- * Presented as a refined modular capability index with editorial row dividers
- * rather than a repetitive service-catalogue card grid.
+ * Asymmetric Modular Bento Layout showcasing the 10 integrated capabilities.
  */
 export function CapabilitiesSection() {
+  const items = HOMEPAGE_COPY.capabilities.items;
+
   return (
     <section
       id="capabilities"
-      className="relative border-y border-hairline/70 bg-beige/40 py-20 sm:py-28"
+      className="relative border-y border-hairline/70 bg-beige/35 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Sticky Editorial Intro */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
               <p className="eyebrow">{HOMEPAGE_COPY.capabilities.eyebrow}</p>
               <h2 className="editorial-h2 mt-3">{HOMEPAGE_COPY.capabilities.headline}</h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
                 {HOMEPAGE_COPY.capabilities.supportingText}
               </p>
-
-              <div className="mt-8 rounded-glass border border-white/75 bg-surface/65 p-5 backdrop-blur-md">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-deep-mauve">
-                  Integrated by Design
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/90">
-                  Rather than deploying isolated plugins, we architect how your website, ordering,
-                  CRM, WhatsApp automation and POS systems share context cleanly.
-                </p>
-              </div>
             </div>
+            <Link
+              href="/services"
+              className="btn-secondary shrink-0 self-start lg:self-end"
+            >
+              <span>Explore Full Stack</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
+            </Link>
+          </div>
 
-            {/* 10 Integrated Capabilities Modular List */}
-            <div className="lg:col-span-7">
-              <div className="liquid-glass overflow-hidden rounded-glass-xl divide-y divide-hairline/80">
-                {HOMEPAGE_COPY.capabilities.items.map((item) => (
-                  <div
-                    key={item.code}
-                    className="group flex flex-col justify-between gap-3 px-5 py-5 transition-colors duration-200 hover:bg-surface/75 sm:flex-row sm:items-center sm:px-7 sm:py-5"
-                  >
-                    <div className="flex items-start gap-4">
-                      <span className="mt-0.5 font-display text-xs font-semibold tracking-[0.14em] text-deep-mauve">
+          {/* Asymmetric Modular Bento Grid */}
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            {items.map((item, idx) => {
+              // Vary spans asymmetrically across 12 columns for editorial rhythm
+              const spanClass =
+                idx === 0 || idx === 3
+                  ? 'lg:col-span-6'
+                  : idx === 1 || idx === 2 || idx === 4 || idx === 5
+                    ? 'lg:col-span-3'
+                    : idx === 6 || idx === 7
+                      ? 'lg:col-span-4'
+                      : 'lg:col-span-2';
+
+              const isFeatured = idx === 0 || idx === 3;
+              const isTallAccent = idx === 8 || idx === 9;
+
+              return (
+                <article
+                  key={item.code}
+                  className={cn(
+                    'flex flex-col justify-between rounded-glass-lg p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glass-hover sm:p-6',
+                    isFeatured
+                      ? 'liquid-glass-mauve'
+                      : 'liquid-glass',
+                    spanClass,
+                    isTallAccent && 'lg:col-span-6'
+                  )}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-xs font-semibold tracking-[0.14em] text-deep-mauve">
                         {item.code}
                       </span>
-                      <div>
-                        <h3 className="font-display text-base font-semibold text-charcoal sm:text-[17px]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
-                          {item.detail}
-                        </p>
-                      </div>
+                      <span className="rounded-full border border-white/80 bg-ivory/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+                        {item.group}
+                      </span>
                     </div>
-                    <span className="self-start rounded-full border border-hairline bg-ivory/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-plum sm:self-center shrink-0">
-                      {item.group}
-                    </span>
+                    <h3
+                      className={cn(
+                        'mt-4 font-display font-semibold text-charcoal',
+                        isFeatured ? 'text-lg sm:text-xl' : 'text-base sm:text-[17px]'
+                      )}
+                    >
+                      {item.title}
+                    </h3>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-sm">
+                    {item.detail}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </RevealOnScroll>
       </div>

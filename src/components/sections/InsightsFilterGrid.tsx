@@ -38,8 +38,8 @@ export function InsightsFilterGrid() {
               className={cn(
                 'rounded-full px-3.5 py-2 text-xs font-medium transition-all',
                 active
-                  ? 'bg-plum text-surface shadow-plum-glow'
-                  : 'liquid-glass text-ink/85 hover:text-plum'
+                  ? 'liquid-glass-pill-active'
+                  : 'liquid-glass text-charcoal/85 hover:text-deep-mauve'
               )}
             >
               {category}

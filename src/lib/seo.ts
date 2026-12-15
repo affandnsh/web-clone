@@ -57,6 +57,7 @@ export function buildOrganizationJsonLd() {
       '@type': 'PostalAddress',
       streetAddress: '14/1, Mofidul Islam Lane',
       addressLocality: 'Kolkata',
+      postalCode: '700014',
       addressRegion: 'West Bengal',
       addressCountry: 'IN',
     },
