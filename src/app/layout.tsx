@@ -103,14 +103,54 @@ export default function RootLayout({
 
         <SmoothScrollProvider>
           <ConsultationProvider>
+            {/* z-0: Fixed Ambient Mesh Backdrop */}
+            <AmbientMeshBackground />
+
+            {/* z-40+: Global Fixed Top Bar & Side Drawer */}
             <TopNavigation />
+
+            {/* z-10 Foreground Curtain + z-5 Curtain Reveal Footer */}
             <div className="relative flex min-h-screen flex-col">
-              <main className="relative z-10 flex-1 overflow-x-clip rounded-b-[28px] bg-ivory pt-14 shadow-[0_24px_64px_-16px_rgba(46,46,46,0.14)] sm:rounded-b-[40px] sm:pt-16">
-                <AmbientMeshBackground />
+              <main
+                className="relative z-10 flex-1 overflow-x-clip rounded-b-[28px] pt-14 shadow-[0_24px_64px_-16px_rgba(46,46,46,0.16)] sm:rounded-b-[40px] sm:pt-16"
+                style={{
+                  background:
+                    'linear-gradient(160deg, #FAF0E6 0%, #F5EBE3 52%, #EEDFD8 100%)',
+                }}
+              >
+                {/* Bounded opaque warm-ivory-to-blush ambient wash clipped strictly inside main */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-b-[28px] sm:rounded-b-[40px]"
+                >
+                  <div
+                    className="ambient-field-1 absolute -left-[18%] -top-[420px] h-[900px] w-[90vw] rounded-full"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 42% 42%, rgba(255, 251, 248, 0.9) 0%, rgba(238, 223, 216, 0.45) 45%, rgba(250, 240, 230, 0) 75%)',
+                    }}
+                  />
+                  <div
+                    className="ambient-field-2 absolute -right-[16%] top-[12%] h-[820px] w-[82vw] rounded-full"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 55% 45%, rgba(229, 201, 205, 0.52) 0%, rgba(216, 149, 155, 0.16) 46%, rgba(250, 240, 230, 0) 76%)',
+                    }}
+                  />
+                  <div
+                    className="ambient-field-3 absolute -bottom-[260px] left-[8%] h-[780px] w-[84vw] rounded-full"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 50% 55%, rgba(229, 201, 205, 0.42) 0%, rgba(238, 223, 216, 0.34) 45%, rgba(250, 240, 230, 0) 75%)',
+                    }}
+                  />
+                </div>
                 {children}
               </main>
               <Footer />
             </div>
+
+            {/* z-40: Bottom Ecosystem Capsule & Gooey Contact Orb */}
             <BottomNavigation />
             <GooeyActionButton />
           </ConsultationProvider>

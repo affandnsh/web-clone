@@ -146,7 +146,7 @@ export function TopNavigation() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
+      <header className="pointer-events-none fixed inset-x-0 top-3 z-40 px-3 sm:top-4 sm:px-6">
         <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2">
           {/* 1. Top-Left: Asymmetric 2-Line Hamburger Menu Button */}
           <div className="justify-self-start">

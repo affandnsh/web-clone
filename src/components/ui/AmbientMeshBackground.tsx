@@ -2,14 +2,13 @@ import React from 'react';
 
 /**
  * Lightweight, GPU-composited live ambient mesh gradient background.
- * Uses sticky viewport locking inside the main page curtain so it flows
- * seamlessly behind all content and glides away cleanly over the parallax footer.
+ * Fixed at z-0 behind both the parallax footer (z-[5]) and the elevated main curtain (z-10).
  */
 export function AmbientMeshBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none sticky top-0 -z-10 -mb-[100vh] h-screen w-full overflow-hidden rounded-b-[28px] bg-ivory sm:rounded-b-[40px]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ivory"
     >
       {/* Base Warm Ivory to Soft Blush atmospheric wash */}
       <div
