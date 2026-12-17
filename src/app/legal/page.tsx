@@ -17,22 +17,25 @@ export const metadata: Metadata = buildPageMetadata({
 
 const COMPLIANCE_HIGHLIGHTS = [
   {
+    id: 'razorpay-msme-standards',
     icon: ShieldCheck,
-    title: 'Merchant & Payment Routing Compliance',
+    title: 'Razorpay / MSME & Payment Routing Standards',
     detail:
-      'Customer orders settle directly into the Client’s designated payment gateway or bank account. AXS Labs operates strictly as a B2B technology and infrastructure provider.',
+      'Customer orders settle directly into the Client’s designated payment gateway or bank account. AXS Labs operates strictly as a B2B digital infrastructure and software provider.',
   },
   {
+    id: 'refund-payment-policy',
     icon: FileCheck2,
-    title: 'Commercial Milestones & Billing Cycle',
+    title: 'Refund & Payment Policy',
     detail:
       '50% advance upon Service Agreement signing, remaining 50% implementation balance prior to final deployment/go-live, and monthly maintenance retainers due within the first 10 days of each cycle.',
   },
   {
+    id: 'privacy-data-governance',
     icon: Scale,
-    title: 'GST, Invoicing & Governing Law',
+    title: 'Privacy, GST & Governing Law',
     detail:
-      'Clients retain full responsibility for GST rates, HSN/SAC classification, and statutory filings. Governed by Indian law under Kolkata, West Bengal jurisdiction.',
+      'Clients retain ownership of business & guest records and full responsibility for GST rates, HSN/SAC classification, and statutory filings. Governed by Indian law under Kolkata jurisdiction.',
   },
 ];
 
@@ -70,12 +73,16 @@ export default function LegalHubPage() {
             </p>
           </div>
 
-          {/* Merchant & Commercial Verification Highlights */}
+          {/* Merchant & Commercial Verification Highlights with Direct Hash Anchors */}
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {COMPLIANCE_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="liquid-glass rounded-glass-lg p-6">
+                <article
+                  key={item.id}
+                  id={item.id}
+                  className="liquid-glass scroll-mt-28 rounded-glass-lg p-6"
+                >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blush/45 text-deep-mauve">
                     <Icon className="h-4 w-4" strokeWidth={1.8} />
                   </span>
@@ -110,7 +117,10 @@ export default function LegalHubPage() {
           </div>
 
           {/* 4 Interactive 3D Liquid Glass Folder Cards */}
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div
+            id="terms-and-conditions"
+            className="mt-12 grid scroll-mt-28 grid-cols-1 gap-8 md:grid-cols-2"
+          >
             {TERMS_LEGAL_FOLDERS.map((folder, idx) => (
               <LiquidGlassFolder key={folder.id} folder={folder} index={idx} />
             ))}
@@ -118,12 +128,6 @@ export default function LegalHubPage() {
 
           {/* Accessible Full-Text Reader */}
           <TermsFullReader />
-
-          {/* Official Footer Stamp */}
-          <div className="liquid-glass-dark mt-10 rounded-glass p-6 text-center text-xs leading-relaxed text-ivory/90">
-            AXS LABS • Founded by {SITE.contact.founderName} • {SITE.contact.address} • Official
-            Contact: {SITE.contact.emailPrimary} • Effective Date: {SITE.legalEffectiveDate}
-          </div>
         </div>
       </section>
     </>

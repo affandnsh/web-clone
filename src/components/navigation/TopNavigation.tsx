@@ -269,14 +269,14 @@ export function TopNavigation() {
         aria-label="AXS Labs Navigation"
         aria-hidden={!open}
         className={cn(
-          'fixed bottom-3 left-3 top-3 z-[60] flex w-[calc(100vw-24px)] max-w-sm flex-col justify-between overflow-hidden rounded-glass-xl border border-white/80 bg-ivory/92 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:bottom-5 sm:left-5 sm:top-5 sm:p-6',
+          'fixed left-3 top-3 z-[60] flex max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-sm flex-col overflow-hidden rounded-glass-xl border border-white/80 bg-ivory/94 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:left-5 sm:top-5 sm:max-h-[calc(100dvh-40px)] sm:p-6',
           open
             ? 'pointer-events-auto translate-x-0 opacity-100'
             : 'pointer-events-none -translate-x-8 opacity-0'
         )}
       >
-        <div className="flex min-h-0 flex-1 flex-col">
-          {/* Drawer Header */}
+        {/* Drawer Header (shrink-0) */}
+        <div className="shrink-0">
           <div className="flex items-center justify-between border-b border-hairline pb-3.5">
             <Link
               href="/"
@@ -295,7 +295,7 @@ export function TopNavigation() {
             </button>
           </div>
 
-          <div className="mt-3 flex items-center justify-between">
+          <div className="mt-3 flex items-center justify-between pb-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-deep-mauve">
               AXS Ecosystem Directory
             </p>
@@ -304,12 +304,19 @@ export function TopNavigation() {
               10 Pages
             </span>
           </div>
+        </div>
 
-          {/* 10 Navigation Links */}
-          <nav
-            aria-label="Main Menu"
-            className="mt-3 flex-1 space-y-1.5 overflow-y-auto pr-1"
-          >
+        {/* Scrollable 10 Navigation Links */}
+        <nav
+          aria-label="Main Menu"
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+          style={{ WebkitOverflowScrolling: 'touch' }}
+          className="axs-drawer-scroll mt-1 flex-1 min-h-0 space-y-1.5 overflow-y-auto overscroll-contain touch-pan-y pr-1.5 pb-1"
+        >
             {ALL_NAV_ROUTES.map((item) => {
               const active = isRouteActive(item.href);
               return (
@@ -365,11 +372,10 @@ export function TopNavigation() {
                 </Link>
               );
             })}
-          </nav>
-        </div>
+        </nav>
 
-        {/* Drawer Footer CTA */}
-        <div className="mt-3 border-t border-hairline pt-3.5">
+        {/* Drawer Footer CTA (shrink-0) */}
+        <div className="mt-3 shrink-0 border-t border-hairline pt-3.5">
           <a
             href={SITE.contact.whatsappUrl}
             target="_blank"

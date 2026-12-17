@@ -45,7 +45,7 @@ export function LegalFolderSection() {
                   key={folder.id}
                   type="button"
                   onClick={() => setActiveFolder(folder)}
-                  className="group relative flex w-full flex-col text-left rounded-glass-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-mauve focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+                  className="group relative flex w-full flex-col rounded-glass-xl text-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 active:translate-y-0 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-mauve focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
                 >
                   {/* 3D Folder Backplate + Rounded Folder Tab */}
                   <div className="relative flex items-end pl-5">

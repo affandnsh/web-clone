@@ -158,7 +158,12 @@ export function ConsultationProvider({ children }: { children: React.ReactNode }
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
+            <div
+              data-lenis-prevent
+              data-lenis-prevent-wheel
+              data-lenis-prevent-touch
+              className="axs-drawer-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y px-6 py-6 sm:px-8"
+            >
               {/* Direct Verified Channels */}
               <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <a

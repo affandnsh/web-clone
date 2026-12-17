@@ -43,9 +43,9 @@ export const SITE = {
     mailtoUrl: 'mailto:contact.axslabs@gmail.com',
     address: '14/1, Mofidul Islam Lane, Kolkata 700014, West Bengal, India',
     instagramHandle: '@axs_labs',
-    instagramUrl: 'https://instagram.com/axs_labs',
+    instagramUrl: 'https://www.instagram.com/axs_labs/',
     facebookHandle: '@axs_labs',
-    facebookUrl: 'https://facebook.com/axs_labs',
+    facebookUrl: 'https://www.facebook.com/profile.php?id=61560646619451',
   },
   legalEffectiveDate: '28.07.2026',
 } as const;

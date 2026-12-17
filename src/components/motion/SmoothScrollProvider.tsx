@@ -111,9 +111,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const setScrollLocked = useCallback((locked: boolean) => {
     if (locked) {
       lenisRef.current?.stop();
+      document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     } else {
       lenisRef.current?.start();
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     }
   }, []);

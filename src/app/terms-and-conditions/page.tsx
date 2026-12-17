@@ -56,13 +56,6 @@ export default function TermsAndConditionsPage() {
 
           {/* Accessible Full-Text Reader */}
           <TermsFullReader />
-
-          {/* Official Footer Stamp */}
-          <div className="liquid-glass-plum mt-10 rounded-glass p-6 text-center text-xs leading-relaxed text-surface/85">
-            AXS LABS • Digital Infrastructure • Restaurant Technology • Software Architecture • AI
-            &amp; Automation | Official Contact: {SITE.contact.emailPrimary} | Effective Date:{' '}
-            {SITE.legalEffectiveDate}
-          </div>
         </div>
       </section>
     </>

@@ -23,7 +23,7 @@ export function TermsFullReader() {
               Complete Verbatim Policy Documentation
             </h2>
           </div>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-plum text-surface">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-deep-mauve text-ivory">
             <ChevronDown
               className={cn('h-4 w-4 transition-transform duration-300', expanded && 'rotate-180')}
               strokeWidth={1.75}
@@ -36,7 +36,7 @@ export function TermsFullReader() {
             {TERMS_LEGAL_FOLDERS.map((folder) => (
               <div key={folder.id} className="space-y-5">
                 <div className="border-b border-hairline pb-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-plum">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-deep-mauve">
                     {folder.tabLabel}
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-semibold text-ink">
